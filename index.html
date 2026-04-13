@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Zoom DJ Music Panel</title>
+
+<style>
+
+body{
+background:#0f0f0f;
+font-family:Arial;
+color:white;
+text-align:center;
+}
+
+h1{
+margin-top:20px;
+font-size:30px;
+}
+
+.panel{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:20px;
+padding:40px;
+max-width:900px;
+margin:auto;
+}
+
+.pad{
+height:110px;
+border-radius:12px;
+font-size:18px;
+font-weight:bold;
+border:none;
+cursor:pointer;
+color:white;
+transition:0.2s;
+}
+
+.pad:hover{
+transform:scale(1.05);
+}
+
+.pad1{background:#e74c3c}
+.pad2{background:#9b59b6}
+.pad3{background:#3498db}
+.pad4{background:#1abc9c}
+.pad5{background:#2ecc71}
+.pad6{background:#f1c40f;color:black}
+.pad7{background:#e67e22}
+.pad8{background:#d35400}
+.pad9{background:#7f8c8d}
+.pad10{background:#34495e}
+
+.timer{
+font-size:48px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>ZOOM TEACHING DJ PANEL</h1>
+
+<div class="timer" id="timer">00:00</div>
+
+<div class="panel">
+
+<button class="pad pad1" onclick="play('music1.mp3')">1️⃣ Mở đầu</button>
+<button class="pad pad2" onclick="play('music2.mp3')">2️⃣ Năng lượng</button>
+<button class="pad pad3" onclick="play('music3.mp3')">3️⃣ Vỗ tay</button>
+<button class="pad pad4" onclick="play('music4.mp3')">4️⃣ Chiến thắng</button>
+<button class="pad pad5" onclick="play('music5.mp3')">5️⃣ Ý tưởng</button>
+
+<button class="pad pad6" onclick="play('music6.mp3')">6️⃣ Tăng tốc</button>
+<button class="pad pad7" onclick="play('music7.mp3')">7️⃣ Tập trung</button>
+<button class="pad pad8" onclick="play('music8.mp3')">8️⃣ Vui vẻ</button>
+<button class="pad pad9" onclick="play('music9.mp3')">9️⃣ Nghỉ giải lao</button>
+<button class="pad pad10">0️⃣ Timer</button>
+
+</div>
+
+<audio id="player"></audio>
+
+<script>
+
+let audio = document.getElementById("player")
+
+function play(file){
+audio.src = file
+audio.play()
+}
+
+function stopMusic(){
+audio.pause()
+audio.currentTime = 0
+}
+
+let countdown
+let timeLeft = 0
+
+function startTimer(seconds){
+
+clearInterval(countdown)
+timeLeft = seconds
+
+countdown = setInterval(()=>{
+
+let m = Math.floor(timeLeft/60)
+let s = timeLeft%60
+
+document.getElementById("timer").innerText =
+String(m).padStart(2,'0') + ":" + String(s).padStart(2,'0')
+
+timeLeft--
+
+if(timeLeft < 0){
+clearInterval(countdown)
+document.getElementById("timer").innerText = "HẾT GIỜ"
+}
+
+},1000)
+
+}
+
+document.addEventListener("keydown",function(e){
+
+switch(e.key){
+
+case "1": play("music1.mp3"); break;
+case "2": play("music2.mp3"); break;
+case "3": play("music3.mp3"); break;
+case "4": play("music4.mp3"); break;
+case "5": play("music5.mp3"); break;
+case "6": play("music6.mp3"); break;
+case "7": play("music7.mp3"); break;
+case "8": play("music8.mp3"); break;
+case "9": play("music9.mp3"); break;
+
+case "0":
+startTimer(60)   // hẹn giờ 60 giây
+break;
+
+case "Enter":
+stopMusic()
+break;
+
+}
+
+})
+
+</script>
+
+</body>
+</html>
